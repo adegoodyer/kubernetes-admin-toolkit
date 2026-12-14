@@ -1,6 +1,6 @@
 # Go tools are built in a separate stage so the Go toolchain never ships in the final image.
 # The builder runs on the build machine's platform and cross-compiles for the target.
-FROM --platform=$BUILDPLATFORM golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS tools
+FROM --platform=$BUILDPLATFORM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS tools
 
 ARG TARGETOS
 ARG TARGETARCH
