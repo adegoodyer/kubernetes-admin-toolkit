@@ -2,25 +2,26 @@
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .bg { fill: #eef2f6; stroke: #c4cdd6; }
     .title { font-size: 15px; font-weight: 600; }
-    .cmd { font-size: 12px; fill: #59636e; }
-    .label { font-size: 11px; fill: #59636e; }
-    .chip-text { font-size: 13px; }
-    .note { font-size: 12px; fill: #59636e; }
-    .acc-text { fill: #0969da; font-weight: 600; }
-    .node { fill: none; stroke: #8c959f; stroke-dasharray: 6 4; }
-    .pod { fill: none; stroke: #8c959f; }
-    .chip { fill: #f6f8fa; stroke: #d1d9e0; }
-    .acc { fill: #ddf4ff; stroke: #0969da; }
-    .ns { fill: none; stroke: #0969da; stroke-dasharray: 4 3; }
-    .arrow { stroke: #59636e; stroke-width: 1.5; fill: none; }
-    .head { fill: #59636e; }
+    .cmd, .label, .note { font-size: 12.5px; fill: #4a535d; }
+    .chip-text { font-size: 13.5px; }
+    .acc-text { fill: #0757ba; font-weight: 600; }
+    .node { fill: #f3f6f9; stroke: #6e7781; stroke-dasharray: 6 4; }
+    .pod { fill: #ffffff; stroke: #afb8c1; }
+    .chip { fill: #e0e6ec; stroke: #afb8c1; }
+    .acc { fill: #d3ecff; stroke: #2f81d6; }
+    .ns { fill: none; stroke: #2f81d6; stroke-dasharray: 4 3; }
+    .arrow { stroke: #6e7781; stroke-width: 1.5; fill: none; }
+    .head { fill: #6e7781; }
   </style>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path class="head" d="M0,0 L10,5 L0,10 z"/>
     </marker>
   </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="989" height="399" rx="10"/>
 
   <!-- A: separate pod -->
   <g>
@@ -90,7 +91,7 @@
     <text class="chip-text acc-text" x="825" y="284" text-anchor="middle">toolkit</text>
 
     <line class="arrow" x1="785" y1="236" x2="760" y2="152" marker-end="url(#arrow)"/>
-    <text class="label" x="700" y="200">host network</text>
+    <text class="label" x="688" y="200">host network</text>
     <line class="arrow" x1="865" y1="236" x2="890" y2="152" marker-end="url(#arrow)"/>
     <text class="label mono" x="884" y="200">/host</text>
 
