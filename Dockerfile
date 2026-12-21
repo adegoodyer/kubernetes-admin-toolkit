@@ -6,7 +6,7 @@ ARG TARGETOS
 ARG TARGETARCH
 
 # renovate: datasource=github-releases depName=mikefarah/yq
-ARG YQ_VERSION=v4.54.3
+ARG YQ_VERSION=v4.55.1
 # renovate: datasource=github-releases depName=nats-io/natscli
 ARG NATS_VERSION=v0.5.2
 # minio/mc was archived in Nov 2025; this is its final release.
