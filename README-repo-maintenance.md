@@ -109,7 +109,7 @@ CI logs in with the repo secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`.
 Rotate the token by generating a new one, running step 3 again, and revoking the old one on Docker Hub.
 
 ### Renovate
-Renovate runs from the self-hosted instance in the private `proxmox-three` repo (`platform/renovate/renovatejob-kubernetes-admin-toolkit.yaml`), as the GitHub App `proxmox-three-renovate`, every Monday at 06:00 UK.
+Renovate runs from the self-hosted instance in the private `proxmox-three` repo (`platform/renovate/renovatejob-kubernetes-admin-toolkit.yaml`), as the GitHub App `proxmox-three-renovate`, every Monday at 06:00 and 07:00 UK. The 06:00 run opens the PRs and GitHub merges them a few minutes later, once `build` passes. The 07:00 run is there because the Renovate operator's dashboard only shows what the last run saw, so without it the merged PRs would look open until the next Monday.
 
 1. On GitHub, go to **Settings → Applications → proxmox-three-renovate → Configure**, and add `kubernetes-admin-toolkit` under **Repository access**.
 2. Turn on auto-merge for the repo, so GitHub can merge Renovate PRs once `build` passes:

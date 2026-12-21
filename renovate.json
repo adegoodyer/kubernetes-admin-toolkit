@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Run by the self-hosted Renovate in proxmox-three (platform/renovate), Mondays 06:00 UK - that job is the only schedule. PRs auto-merge once the required build check passes, majors excepted (merged by hand); Dockerfile changes then release themselves (see .github/workflows/build.yml)",
+  "description": "Run by the self-hosted Renovate in proxmox-three (platform/renovate), Mondays 06:00 and 07:00 UK (the second run only updates the operator dashboard once GitHub has merged the first run's PRs) - that job is the only schedule. PRs auto-merge once the required build check passes, majors excepted (merged by hand); Dockerfile changes then release themselves (see .github/workflows/build.yml)",
   "extends": [
     "config:recommended",
     "docker:pinDigests",
