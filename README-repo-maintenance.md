@@ -12,7 +12,7 @@ The repo runs itself. You only need to step in when you add a tool or get a fail
 
 - **Renovate** opens PRs on Monday mornings when the base images, yq, nats or GitHub Actions have new versions. They auto-merge once the `build` check passes, except majors (a new Ubuntu release, an action's major), which wait for you to merge. A PR that fails stays open and sends an alert.
 - **Releases** happen automatically when a merge to master changes the [Dockerfile](Dockerfile). See [Releasing](#releasing).
-- **Weekly rebuild** (Mondays 03:00 UTC) rebuilds master to pick up Ubuntu security patches and pushes `latest` and `weekly`. It doesn't create a release.
+- **Weekly rebuild** (Mondays 03:00 UTC) rebuilds master to pick up Ubuntu security patches and pushes `latest` and `weekly`. It also creates a release if the Dockerfile has changed since the last one, which normally only happens when the release after a merge failed. GitHub often starts scheduled runs hours late, so it usually runs after the Monday Renovate merges.
 
 ## Where Versions Live
 | What                   | Where                                                            | Updated by               |
@@ -63,11 +63,11 @@ Releases are automatic. When a push to master changes the Dockerfile, CI builds 
 
 [scripts/next-version.sh](scripts/next-version.sh) picks the version from the commit messages since the last release:
 
-| Commit message contains                      | Bump  | Example            |
-| -------------------------------------------- | ----- | ------------------ |
-| `[major]`, `BREAKING CHANGE` or `type!:`     | major | `v1.2.3 -> v2.0.0` |
-| `[minor]` or starts with `feat:`             | minor | `v1.2.3 -> v1.3.0` |
-| anything else, including Renovate updates    | patch | `v1.2.3 -> v1.2.4` |
+| Commit message contains                   | Bump  | Example            |
+| ----------------------------------------- | ----- | ------------------ |
+| `[major]`, `BREAKING CHANGE` or `type!:`  | major | `v1.2.3 -> v2.0.0` |
+| `[minor]` or starts with `feat:`          | minor | `v1.2.3 -> v1.3.0` |
+| anything else, including Renovate updates | patch | `v1.2.3 -> v1.2.4` |
 
 So when you add a tool, title the PR `feat: add <tool>`. The squash-merge commit takes the PR title, which makes it a minor release.
 
